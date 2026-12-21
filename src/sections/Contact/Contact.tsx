@@ -41,10 +41,6 @@ export function Contact() {
         if (head) revealOnEnter(head.lines, one('[data-head]'), { yPercent: 110 }, { stagger: 0.1 });
         if (support) revealOnEnter(support.lines, one('[data-support]'));
         revealOnEnter(q('[data-act]'), one('[data-actions]'), { opacity: 0, y: 20 }, { stagger: 0.1 });
-        gsap.timeline({ scrollTrigger: { trigger: root, start: 'top 60%', toggleActions: 'play none none reverse' } })
-          .fromTo(one('[data-burst]'), { scale: 0.2, opacity: 0 }, { scale: 1.4, opacity: 0.9, duration: 0.35, ease: 'power2.out' })
-          .to(one('[data-burst]'), { opacity: 0, scale: 2.2, duration: 0.9, ease: 'power2.in' })
-          .fromTo(one('[data-shock]'), { scale: 0.3, opacity: 1 }, { scale: 3, opacity: 0, duration: 1.1, ease: 'power2.out' }, 0.1);
         return;
       }
 
@@ -84,12 +80,9 @@ export function Contact() {
         .fromTo(forward, { x: 0 }, { x: () => window.innerWidth * 0.025, duration: 0.6, ease: 'power1.out' }, 0.35);
       if (support) tl.to(support.lines, { yPercent: 0, stagger: 0.04, duration: 0.2, ease: EASE.settle }, 0.45);
       tl.to(q('[data-act]'), { opacity: 1, y: 0, stagger: 0.06, duration: 0.2, ease: EASE.settle }, 0.6);
-      // reaching the doorway: a flash from the core, a shockwave, the rings thrown outward
-      tl.fromTo(one('[data-burst]'), { scale: 0.2, opacity: 0 }, { scale: 1.5, opacity: 1, duration: 0.12, ease: 'power2.out' }, 0.5)
-        .to(one('[data-burst]'), { scale: 2.4, opacity: 0.35, duration: 0.3, ease: 'power1.in' }, 0.62)
-        .fromTo(one('[data-shock]'), { scale: 0.3, opacity: 1 }, { scale: 3.2, opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.52)
-        .fromTo(q('[data-layer="segments"], [data-layer="orbit"]'), { scale: 1 }, { scale: 1.35, svgOrigin: '300 300', duration: 0.3, ease: 'power2.out' }, 0.52)
-        .fromTo(q('[data-layer="text"], [data-layer="dial"]'), { opacity: 1 }, { opacity: 0.25, duration: 0.3 }, 0.55);
+      // reaching the doorway: the rings ease outward and the dial dims slowly (no flash)
+      tl.fromTo(q('[data-layer="segments"], [data-layer="orbit"]'), { scale: 1 }, { scale: 1.2, svgOrigin: '300 300', duration: 0.4, ease: 'sine.inOut' }, 0.5)
+        .fromTo(q('[data-layer="text"], [data-layer="dial"]'), { opacity: 1 }, { opacity: 0.35, duration: 0.4, ease: 'sine.inOut' }, 0.5);
 
       // keyboard users tabbing to the CTA before it's revealed: jump to the end of the scene
       const onFocus = (e: FocusEvent) => {
@@ -115,8 +108,6 @@ export function Contact() {
       <div className={styles.stage} aria-hidden="true">
         <Corridor />
         <Portal className={styles.portal} ringText="LET'S TALK · START A CONVERSATION · " />
-        <div className={styles.burst} data-burst />
-        <div className={styles.shock} data-shock />
         <div className={styles.scrim} />
       </div>
 

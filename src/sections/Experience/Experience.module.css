@@ -86,7 +86,7 @@
     width: 0.55em;
     height: 1em;
     background: var(--cyan);
-    animation: caret 1s steps(1) infinite;
+    opacity: 0.6;
   }
   @keyframes caret {
     50% { opacity: 0; }

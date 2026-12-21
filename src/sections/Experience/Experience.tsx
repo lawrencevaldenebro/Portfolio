@@ -1,13 +1,11 @@
 import { useRef } from 'react';
 import { Section } from '../../components/Section';
 import { EXPERIENCE } from '../../content/experience';
-import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { gsap, EASE } from '../../lib/gsap';
 import { useScene, useSceneEnv } from '../../lib/scene';
 import { splitLines } from '../../lib/motionKit';
 import styles from './Experience.module.css';
 
-gsap.registerPlugin(ScrambleTextPlugin);
 
 /**
  * §06 Experience: an editorial ledger. Not pinned (the page needs a breather here).
@@ -44,16 +42,9 @@ export function Experience() {
           .fromTo(el.querySelector('[data-node]'), { scale: 0 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' }, 0.1);
         if (title) tl.from(title.lines, { yPercent: 110, duration: 0.9, ease: EASE.reveal }, 0.15);
         tl.from(el.querySelectorAll('[data-meta]'), { opacity: 0, y: 14, stagger: 0.06, duration: 0.6, ease: EASE.settle }, 0.3);
-        // terminal readout: the dates decode in, character by character
-        const typed = el.querySelector('[data-typed]') as HTMLElement | null;
-        if (typed) {
-          const final = typed.dataset.text ?? '';
-          tl.fromTo(typed, { textContent: '' }, {
-            duration: 1.1,
-            scrambleText: { text: final, chars: '01<>/#_-', speed: 0.6, revealDelay: 0.25 },
-            ease: 'none',
-          }, 0.2);
-        }
+        // terminal readout: the dates slide in (no character flicker: seizure-safe)
+        const typed = el.querySelector('[data-typed]');
+        if (typed) tl.from(typed, { opacity: 0, x: -10, duration: 0.6, ease: EASE.settle }, 0.2);
       });
       // keep the year honest when scrolling back up
       q('[data-entry]').forEach((el) => {

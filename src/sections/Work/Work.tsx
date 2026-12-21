@@ -33,8 +33,6 @@ function Featured({ p, i, still }: { p: Project; i: number; still: boolean }) {
       <div className={styles.cardMedia} data-card-media data-tall={p.h > p.w * 0.8 ? '' : undefined}>
         <FeaturedMedia p={p} still={still} />
         <span className={styles.scanlines} aria-hidden="true" />
-        <span className={styles.rgb} data-rgb aria-hidden="true" />
-        <span className={styles.scan} data-scan aria-hidden="true" />
       </div>
       <div className={styles.cardInfo} data-card-info>
         <p className="t-label">
@@ -179,14 +177,6 @@ export function Work() {
         }
         // zoom the picture inside its frame, not the frame itself
         tl.fromTo(media!.firstElementChild, { scale: 1.25 }, { scale: 1, duration: 1.2 }, Math.max(0, i - 1));
-        // signal lock: a scan bar sweeps the frame while the image jitters and colour-splits
-        if (i > 0) {
-          const at = i - 1 + 0.55;
-          const scan = card.querySelector('[data-scan]');
-          tl.fromTo(scan, { yPercent: -100, opacity: 1 }, { yPercent: 100, opacity: 0.2, duration: 0.4, ease: 'power1.inOut' }, at)
-            .fromTo(media, { x: -10, filter: 'hue-rotate(35deg) saturate(1.8) contrast(1.3)' }, { x: 0, filter: 'hue-rotate(0deg) saturate(1) contrast(1)', duration: 0.3, ease: 'steps(6)', immediateRender: false }, at)
-            .fromTo(card.querySelector('[data-rgb]'), { opacity: 0.9, x: 8 }, { opacity: 0, x: 0, duration: 0.3, ease: 'steps(5)', immediateRender: false }, at);
-        }
         tl.fromTo(info, { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.3, ease: EASE.settle }, i === 0 ? 0 : i - 0.4);
       });
       tl.to({}, { duration: 0.4 });

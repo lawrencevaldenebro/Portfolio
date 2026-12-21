@@ -1,0 +1,155 @@
+@layer components {
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-nav);
+    height: var(--nav-h);
+    will-change: transform;
+    /* a scrim, not a bar: keeps links legible over bright video frames */
+    background: linear-gradient(to bottom, rgb(3 5 9 / 0.72), rgb(3 5 9 / 0));
+    pointer-events: none;
+  }
+
+  .nav {
+    height: 100%;
+    max-width: calc(var(--max) + var(--margin) * 2);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+    pointer-events: auto;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin-right: auto;
+    min-height: 44px;
+  }
+  .mark {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    transition: transform var(--dur-base) var(--ease-settle), box-shadow var(--dur-base) var(--ease-settle);
+  }
+  .brand:hover .mark,
+  .brand:focus-visible .mark {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px var(--electric-hi), 0 6px 18px rgb(63 140 240 / 0.35);
+  }
+  .brandName {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-hi);
+    white-space: nowrap;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--s-5);
+    margin: 0;
+  }
+  .link {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    padding-block: var(--s-3);
+    font-size: var(--fs-small);
+    color: var(--text-mid);
+    transition: color var(--dur-fast) var(--ease-settle);
+  }
+  .link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1px;
+    background: var(--electric-hi);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-base) var(--ease-settle);
+  }
+  .link:hover,
+  .link[aria-current='true'] {
+    color: var(--text-hi);
+  }
+  .link:hover::after,
+  .link[aria-current='true']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--text-lo);
+  }
+  .link[aria-current='true'] .index {
+    color: var(--electric-hi);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+  }
+
+  .menuButton {
+    display: none;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: var(--s-2);
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-hi);
+  }
+  .menuLines {
+    position: relative;
+    width: 20px;
+    height: 1px;
+    background: currentColor;
+    box-shadow: 0 6px 0 currentColor;
+    transform: translateY(-3px);
+  }
+
+  /* 1024–1279: drop the wordmark (the LV mark stays) so all links + CTA fit */
+  @media (max-width: 1279px) {
+    .brandName {
+      display: none;
+    }
+    .nav {
+      gap: var(--s-5);
+    }
+    .links {
+      gap: var(--s-4);
+    }
+  }
+  @media (max-width: 1023px) {
+    .brandName {
+      display: inline;
+    }
+    .links,
+    .cta,
+    .motionToggle {
+      display: none;
+    }
+    .menuButton {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 479px) {
+    .brandName {
+      display: none;
+    }
+  }
+}

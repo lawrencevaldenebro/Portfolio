@@ -1,0 +1,258 @@
+@layer components {
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .hero[data-mode^='pinned'] {
+    height: 100svh;
+  }
+
+  /* ---- media layers -------------------------------------------------- */
+  .stage {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--ink-0);
+  }
+  .stageInner {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  /* code scene vanishing point = portal centre */
+  .stage {
+    --vx: 66%;
+    --vy: 47%;
+  }
+  /* optional rendered clip, blended into the code scene */
+  .video {
+    mix-blend-mode: screen;
+    opacity: 0.7;
+  }
+  .particles {
+    position: absolute;
+    inset: -10% 0 -20% 0;
+    pointer-events: none;
+  }
+  .canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(3 5 9 / 0.92) 0%, rgb(3 5 9 / 0.3) 45%, rgb(3 5 9 / 0.55) 100%),
+      radial-gradient(ellipse at 50% 120%, transparent 40%, rgb(3 5 9 / 0.6) 100%);
+  }
+  .portal {
+    left: var(--vx);
+    top: var(--vy);
+    width: min(78vh, 50vw);
+    translate: -50% -50%;
+  }
+  .bloom {
+    position: absolute;
+    inset: -20%;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 46%, rgb(91 140 255 / 0.9) 0%, rgb(47 107 255 / 0.35) 22%, transparent 55%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  .ink {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: var(--ink-1);
+  }
+  .hairline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--electric-hi) 20%, var(--electric-hi) 80%, transparent);
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  /* the signal line: born in the floor light, carried into §02 */
+  .seam {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 1px;
+    height: 34vh;
+    background: linear-gradient(to bottom, transparent, var(--electric) 40%, var(--electric-hi));
+    box-shadow: 0 0 12px rgb(47 107 255 / 0.6);
+    transform: scaleY(0);
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  /* ---- type layer ---------------------------------------------------- */
+  .content {
+    position: relative;
+    width: 100%;
+    padding-top: calc(var(--nav-h) + var(--s-7));
+    padding-bottom: clamp(var(--s-7), 9vh, var(--s-10));
+  }
+  .parallax {
+    will-change: transform;
+  }
+  .slides {
+    display: grid;
+    gap: clamp(var(--s-3), 2.2vh, var(--s-5));
+  }
+  .slideName,
+  .slideMessage {
+    display: grid;
+    gap: clamp(var(--s-3), 2.2vh, var(--s-5));
+    align-content: end;
+  }
+  .meta {
+    color: var(--text-mid);
+  }
+  .name {
+    display: grid;
+    font-size: min(var(--fs-display-xxl), 15vh);
+    transform-origin: left bottom;
+  }
+  .nameLine {
+    display: block;
+  }
+  .title {
+    position: relative;
+    justify-self: start;
+    color: var(--electric-hi);
+    margin-top: calc(var(--s-2) * -1);
+    padding-bottom: 6px;
+  }
+  .titleLine {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--electric-hi);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .headline {
+    max-width: 14ch;
+    font-size: min(var(--fs-display-xl), 9.5vh);
+  }
+  .support {
+    max-width: 52ch;
+    color: var(--text-mid);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-2);
+  }
+  .ctas > span {
+    display: inline-flex;
+  }
+
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: var(--s-5);
+    translate: -50% 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--text-lo);
+  }
+  .hintLine {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--text-lo), transparent);
+    animation: hint 2.4s var(--ease-settle) infinite;
+    transform-origin: top;
+  }
+  @keyframes hint {
+    0% { transform: scaleY(0); opacity: 1; }
+    60% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  /* ---- pinned scene: name and message share one stage, shown in sequence */
+  .hero[data-mode^='pinned'] .slides {
+    grid-template-areas: 'stack';
+  }
+  .hero[data-mode^='pinned'] .slideName,
+  .hero[data-mode^='pinned'] .slideMessage {
+    grid-area: stack;
+  }
+  .hero[data-mode^='pinned'] .name {
+    font-size: min(var(--fs-display-xxl), 22vh);
+  }
+  .hero[data-mode^='pinned'] .hint {
+    display: flex;
+  }
+
+  /* opening frame until fonts are in and the intro takes over (no flash of final layout) */
+  .hero:not([data-mode='static']):not([data-ready]) .content,
+  .hero:not([data-mode='static']):not([data-ready]) .hint {
+    visibility: hidden;
+  }
+  .hero:not([data-mode='static']):not([data-ready]) .stage {
+    clip-path: inset(50% 0% 50% 0%);
+  }
+
+  @media (max-width: 1023px) {
+    .stage {
+      --vx: 62%;
+      --vy: 34%;
+    }
+    .portal {
+      width: min(80vw, 60vh);
+      opacity: 0.7;
+    }
+  }
+  @media (max-width: 767px) {
+    .stage {
+      --vx: 58%;
+      --vy: 26%;
+    }
+    .portal {
+      width: 108vw;
+      opacity: 0.45;
+    }
+    .slides,
+    .slideName,
+    .slideMessage {
+      gap: var(--s-4);
+    }
+    .headline {
+      font-size: var(--fs-display-l);
+    }
+    .ctas > span {
+      flex: 1 1 100%;
+    }
+    .ctas > span > * {
+      width: 100%;
+    }
+  }
+  /* a soft electric light that trails the cursor (desktop) */
+  .cursorGlow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 420px;
+    height: 420px;
+    margin: -210px 0 0 -210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(91 140 255 / 0.22) 0%, rgb(47 107 255 / 0.08) 40%, transparent 70%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    transform: scale(0.6);
+  }
+}

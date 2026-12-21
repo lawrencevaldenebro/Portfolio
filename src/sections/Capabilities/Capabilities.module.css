@@ -1,0 +1,226 @@
+@layer components {
+  .caps {
+    border-top: 1px solid var(--line);
+  }
+  .caps[data-pinned] {
+    height: 100svh;
+    overflow: clip;
+  }
+  .inner {
+    display: grid;
+    gap: var(--s-7);
+    padding-block: var(--s-10);
+  }
+  .caps[data-pinned] .inner {
+    height: 100%;
+    grid-template-rows: auto 1fr;
+    gap: var(--s-5);
+    padding-top: calc(var(--nav-h) + var(--s-4));
+    padding-bottom: var(--s-6);
+  }
+  .head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .index {
+    color: var(--electric-hi);
+  }
+  .sub {
+    color: var(--text-mid);
+    max-width: 52ch;
+  }
+  .caps[data-pinned] .title {
+    font-size: min(var(--fs-display-l), 6.5vh);
+  }
+
+  /* ---- graph (desktop only) ---- */
+  .graph {
+    display: none;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+  }
+  .edgeBase {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+  .edgeLive {
+    fill: none;
+    stroke: var(--electric-hi);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 4px rgb(47 107 255 / 0.8));
+  }
+  /* packets travelling along a lit edge */
+  .edgeFlow {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 2 46;
+    filter: drop-shadow(0 0 4px var(--cyan));
+  }
+  .branch {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+  }
+  .diamond {
+    fill: var(--ink-0);
+    stroke: var(--line-strong);
+  }
+  .branchLabel {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    fill: var(--text-lo);
+  }
+  .node {
+    fill: var(--ink-1);
+    stroke-width: 1.25;
+  }
+  .port {
+    fill: var(--ink-0);
+    stroke: var(--electric-hi);
+    stroke-width: 1;
+  }
+  .ping {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1.5;
+    opacity: 0;
+  }
+  .nodeIndex {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    fill: var(--electric-hi);
+  }
+  .nodeTitle {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    fill: var(--text-hi);
+  }
+  .pulse {
+    fill: var(--cyan);
+    filter: drop-shadow(0 0 6px var(--cyan));
+  }
+
+  /* ---- capability list / panels ---- */
+  .panels {
+    position: relative;
+  }
+  .list {
+    display: grid;
+    gap: var(--s-8);
+    padding-left: var(--s-6);
+  }
+  .listRail {
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--electric-hi), var(--electric) 80%, transparent);
+    transform-origin: top;
+  }
+  .cap {
+    position: relative;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .verb {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    color: var(--electric-hi);
+  }
+  .dot {
+    position: absolute;
+    left: calc(var(--s-6) * -1);
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--cyan);
+    background: var(--ink-0);
+    transform: rotate(45deg);
+  }
+  .capTitle {
+    max-width: 14ch;
+  }
+  .ports {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .ports li {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--text-mid);
+    border: 1px solid var(--line-strong);
+    padding: var(--s-1) var(--s-3);
+    position: relative;
+  }
+  .ports li::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--electric-hi);
+    margin-right: var(--s-2);
+    vertical-align: middle;
+  }
+
+  .counter {
+    display: flex;
+    gap: var(--s-2);
+    align-items: baseline;
+    margin-bottom: var(--s-5);
+  }
+  .counterWin {
+    display: inline-block;
+    height: 1.4em;
+    overflow: hidden;
+    color: var(--text-hi);
+  }
+  .counterReel {
+    display: flex;
+    flex-direction: column;
+  }
+  .counterReel > span {
+    height: 1.4em;
+  }
+
+  /* ---- desktop pinned: graph left, one panel at a time on the right ---- */
+  .caps[data-pinned] .stage {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--s-7);
+    align-items: center;
+    min-height: 0;
+  }
+  .caps[data-pinned] .graph {
+    display: block;
+  }
+  .caps[data-pinned] .listRail,
+  .caps[data-pinned] .dot {
+    display: none;
+  }
+  .caps[data-pinned] .list {
+    padding-left: 0;
+    display: grid;
+    grid-template-areas: 'one';
+  }
+  .caps[data-pinned] .cap {
+    grid-area: one;
+    align-content: start;
+  }
+  .caps[data-pinned] .ports {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

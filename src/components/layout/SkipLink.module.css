@@ -1,0 +1,19 @@
+@layer components {
+  .skip {
+    position: fixed;
+    top: var(--s-4);
+    left: var(--s-4);
+    z-index: var(--z-skip);
+    padding: var(--s-3) var(--s-5);
+    background: var(--electric-fill);
+    color: #fff;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    border-radius: var(--radius);
+    transform: translateY(-200%);
+    transition: transform var(--dur-fast) var(--ease-settle);
+  }
+  .skip:focus-visible {
+    transform: translateY(0);
+  }
+}

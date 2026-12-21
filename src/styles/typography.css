@@ -1,0 +1,75 @@
+@layer base {
+  .t-display-xxl,
+  .t-display-xl,
+  .t-display-l {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--text-hi);
+    font-kerning: normal;
+    font-feature-settings: 'kern', 'liga';
+  }
+  .t-display-xxl {
+    font-size: var(--fs-display-xxl);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .t-display-xl {
+    font-size: var(--fs-display-xl);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .t-display-l {
+    font-size: var(--fs-display-l);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .t-display-xxl em,
+  .t-display-xl em,
+  .t-display-l em {
+    font-style: normal; /* Inter: no italic loaded */
+  }
+
+  .t-heading {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: var(--fs-heading);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text-hi);
+  }
+  .t-body-l {
+    font-size: var(--fs-body-l);
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-mid);
+    max-width: 62ch;
+  }
+  .t-body {
+    font-size: var(--fs-body);
+    line-height: 1.65;
+    color: var(--text-mid);
+    max-width: 62ch;
+  }
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-lo);
+  }
+  .t-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Inter's descenders (g, p, y) sit lower than the old serif's: give line masks room so
+   reveals don't crop them, without changing the line spacing. */
+@layer base {
+  .split-line-mask {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+}

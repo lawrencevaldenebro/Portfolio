@@ -1,0 +1,37 @@
+@layer components {
+  .fx {
+    position: relative;
+    height: 60svh;
+    overflow: clip;
+    background: var(--ink-0);
+  }
+  .fx[data-pin] {
+    height: 100svh;
+  }
+  .media {
+    position: absolute;
+    inset: 0;
+  }
+  /* blend into the sections above and below */
+  .edges {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--ink-1) 0%, transparent 22%, transparent 78%, var(--ink-0) 100%);
+    pointer-events: none;
+  }
+  .caption {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    color: var(--text-hi);
+    padding: var(--s-2) var(--s-4);
+    border: 1px solid var(--line-strong);
+    background: rgb(3 5 9 / 0.5);
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+  .fx:not([data-pin]) .caption {
+    opacity: 1;
+  }
+}

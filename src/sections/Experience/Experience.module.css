@@ -1,0 +1,131 @@
+@layer components {
+  .exp {
+    border-top: 1px solid var(--line);
+  }
+  .inner {
+    display: grid;
+    gap: var(--s-9);
+    padding-block: var(--s-10);
+  }
+  .index {
+    color: var(--electric-hi);
+  }
+  .head {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .grid {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .yearCol {
+    display: none;
+  }
+  .year {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--s-8));
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 9vw, 9rem);
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--electric-hi);
+  }
+  .ledgerWrap {
+    position: relative;
+    padding-left: var(--s-6);
+  }
+  .rail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--electric-hi), var(--electric) 85%, transparent);
+    transform-origin: top;
+  }
+  .ledger {
+    display: grid;
+  }
+  .entry {
+    position: relative;
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-7);
+    transition: opacity var(--dur-2, 0.3s) ease;
+  }
+  .rule {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line-strong);
+    transform-origin: left;
+  }
+  .node {
+    position: absolute;
+    top: calc(var(--s-7) + 0.35em);
+    left: calc(var(--s-6) * -1 - 4px);
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--cyan);
+    background: var(--ink-1);
+    transform: rotate(45deg);
+  }
+  .dates {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--electric-hi);
+    min-height: 1.4em;
+  }
+  .prompt {
+    color: var(--cyan);
+  }
+  .caret {
+    width: 0.55em;
+    height: 1em;
+    background: var(--cyan);
+    animation: caret 1s steps(1) infinite;
+  }
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret { animation: none; opacity: 0.6; }
+  }
+  :global([data-motion='off']) .caret {
+    animation: none;
+    opacity: 0.6;
+  }
+  .role {
+    max-width: 20ch;
+  }
+  .company {
+    color: var(--text-mid);
+    font-size: var(--fs-body-l);
+  }
+  .points {
+    display: grid;
+    gap: var(--s-2);
+    color: var(--text-mid);
+    max-width: 60ch;
+    list-style: square;
+    padding-left: 1.1em;
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: 3fr 9fr;
+    }
+    .yearCol {
+      display: block;
+    }
+    /* hover one entry, the rest step back */
+    @media (hover: hover) {
+      .ledger:hover .entry:not(:hover) {
+        opacity: 0.35;
+      }
+    }
+  }
+}

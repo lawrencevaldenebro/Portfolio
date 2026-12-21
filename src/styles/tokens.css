@@ -1,0 +1,70 @@
+@layer tokens {
+  :root {
+    /* ---- Colour (60 / 30 / 10) ---------------------------------------- */
+    --ink-0: #030509;          /* deep black: base */
+    --ink-1: #060b16;          /* midnight: section backgrounds */
+    --navy-2: #0a1428;         /* raised planes */
+    --navy-3: #0f1d38;         /* glass surfaces */
+    --line: rgb(148 182 255 / 0.12);
+    --line-strong: rgb(148 182 255 / 0.24);
+
+    --electric: #2f6bff;       /* signal line, focus, key accents (strokes) */
+    --electric-hi: #5b8cff;    /* hover / active */
+    --electric-fill: #2a5fe8;  /* button fill: white text passes AA */
+    --cyan: #7fe3f0;           /* node "arrival" pings only */
+
+    --text-hi: #eef2f8;
+    --text-mid: #a7b1c2;
+    --text-lo: #7c879a;
+
+    /* ---- Type ----------------------------------------------------------- */
+    --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif; /* the old site's font */
+    --font-sans: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+
+    --fs-display-xxl: clamp(3.25rem, 10vw, 10.5rem);
+    --fs-display-xl: clamp(2.25rem, 5.4vw, 5.75rem);
+    --fs-display-l: clamp(1.85rem, 3.6vw, 3.6rem);
+    --fs-heading: clamp(1.375rem, 2vw, 1.75rem);
+    --fs-body-l: clamp(1.0625rem, 1.2vw, 1.25rem);
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-label: 0.75rem;
+
+    --tracking-label: 0.14em;
+
+    /* ---- Space (4/8pt) ------------------------------------------------- */
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4rem;
+    --s-9: 6rem;
+    --s-10: 8rem;
+    --s-11: 12rem;
+
+    --margin: clamp(20px, 5vw, 96px);
+    --max: 1440px;
+    --gutter: clamp(16px, 2vw, 32px);
+    --nav-h: 72px;
+
+    /* ---- Shape / motion ------------------------------------------------ */
+    --radius: 2px;
+    --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);   /* matches power3.out feel */
+    --ease-cine: cubic-bezier(0.7, 0, 0.2, 1);
+    --dur-fast: 200ms;
+    --dur-base: 450ms;
+    --dur-slow: 900ms;
+
+    --focus-ring: 2px solid var(--electric-hi);
+    --focus-offset: 3px;
+
+    --z-grain: 60;
+    --z-nav: 50;
+    --z-menu: 70;
+    --z-skip: 100;
+  }
+}

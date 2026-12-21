@@ -1,0 +1,18 @@
+@layer components {
+  .section {
+    position: relative;
+    scroll-margin-top: 0;
+  }
+  .section[data-surface='ink-0'] {
+    background: var(--ink-0);
+  }
+  .section[data-surface='ink-1'] {
+    background: var(--ink-1);
+  }
+  .section[data-surface='navy-2'] {
+    background: var(--navy-2);
+  }
+  .full {
+    min-height: 100svh;
+  }
+}

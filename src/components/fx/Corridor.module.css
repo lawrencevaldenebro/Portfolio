@@ -1,0 +1,62 @@
+@layer components {
+  /* --vx / --vy (vanishing point) come from the Corridor props or the parent */
+  .corridor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    perspective: 520px;
+    perspective-origin: var(--vx) var(--vy);
+    transform-origin: var(--vx) var(--vy);
+    background:
+      radial-gradient(ellipse 60% 45% at var(--vx) var(--vy), rgb(15 29 56 / 0.9) 0%, transparent 70%),
+      var(--ink-0);
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--vx) var(--vy), rgb(47 107 255 / 0.28) 0%, rgb(47 107 255 / 0.08) 18%, transparent 42%);
+  }
+
+  /* each plane is 300% wide so its edges never show; x = 33.3% + vx/3 sits on the vanishing point */
+  .plane {
+    position: absolute;
+    left: -100%;
+    width: 300%;
+    height: 140%;
+    background-image:
+      linear-gradient(to bottom, rgb(91 140 255 / 0.55) 1.5px, transparent 1.5px),
+      linear-gradient(to right, rgb(91 140 255 / 0.4) 1.5px, transparent 1.5px);
+    background-size: 96px 96px;
+    background-position: calc(100% / 3 + var(--vx) / 3) 0;
+    backface-visibility: hidden;
+  }
+  .floor {
+    top: var(--vy);
+    transform-origin: 50% 0;
+    transform: rotateX(74deg);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%);
+  }
+  .ceiling {
+    bottom: calc(100% - var(--vy));
+    transform-origin: 50% 100%;
+    transform: rotateX(-74deg);
+    opacity: 0.45;
+    mask-image: linear-gradient(to top, transparent 0%, #000 12%, #000 100%);
+  }
+  /* the light seam: runs along the floor straight into the portal */
+  .seam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% / 3 + var(--vx) / 3);
+    width: 3px;
+    translate: -50% 0;
+    background: linear-gradient(to bottom, rgb(91 140 255 / 0), var(--electric-hi) 30%, var(--electric));
+    box-shadow: 0 0 18px 4px rgb(47 107 255 / 0.55);
+  }
+  .fade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 120% 90% at var(--vx) var(--vy), transparent 50%, rgb(3 5 9 / 0.85) 100%);
+  }
+}

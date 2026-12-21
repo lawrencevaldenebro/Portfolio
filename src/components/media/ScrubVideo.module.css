@@ -1,0 +1,23 @@
+@layer components {
+  .root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--ink-0);
+  }
+  .poster,
+  .video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .video {
+    opacity: 0;
+    transition: opacity 700ms var(--ease-settle);
+  }
+  .root[data-state='ready'] .video {
+    opacity: 1;
+  }
+}

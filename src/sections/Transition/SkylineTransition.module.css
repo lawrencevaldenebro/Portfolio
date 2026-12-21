@@ -1,0 +1,98 @@
+@layer components {
+  .sky {
+    position: relative;
+    height: 70svh;
+    overflow: clip;
+    background: radial-gradient(ellipse at 50% 110%, var(--navy-3) 0%, var(--ink-0) 65%);
+  }
+  .sky[data-pin] {
+    height: 100svh;
+  }
+  .glow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12%;
+    height: 40%;
+    background: radial-gradient(ellipse at 50% 100%, rgb(47 107 255 / 0.28), transparent 70%);
+  }
+  .pan {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 92%;
+    width: 160%;
+  }
+  .svg {
+    width: 100%;
+    height: 100%;
+  }
+  .bldgFill {
+    fill: url(#sky-fade);
+  }
+  .bldg {
+    fill: none;
+    stroke: var(--electric-hi);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .win {
+    fill: rgb(91 140 255 / 0.55);
+  }
+  .winHot {
+    fill: var(--cyan);
+    filter: drop-shadow(0 0 4px var(--cyan));
+  }
+  .ground {
+    stroke: var(--cyan);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 6px var(--cyan));
+  }
+  .markDot {
+    fill: var(--ink-0);
+    stroke: var(--cyan);
+    stroke-width: 2;
+  }
+  .ping {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2;
+    opacity: 0;
+  }
+  .tick {
+    stroke: var(--line-strong);
+  }
+  .markText {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    fill: var(--text-hi);
+  }
+  .beam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 22%;
+    background: linear-gradient(90deg, transparent, rgb(127 227 240 / 0.08) 70%, rgb(127 227 240 / 0.35) 98%, transparent);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    transform: translateX(-120%);
+  }
+  .caption {
+    position: absolute;
+    left: var(--margin);
+    top: 22%;
+    color: var(--text-hi);
+    padding: var(--s-2) var(--s-4);
+    border: 1px solid var(--line-strong);
+    background: rgb(3 5 9 / 0.5);
+    backdrop-filter: blur(6px);
+  }
+  .edges {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--ink-0) 0%, transparent 20%, transparent 85%, var(--ink-1) 100%);
+    pointer-events: none;
+  }
+}

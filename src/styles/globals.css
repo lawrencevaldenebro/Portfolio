@@ -1,0 +1,98 @@
+@layer reset, tokens, base, components, utilities;
+
+@import './reset.css';
+@import './tokens.css';
+@import './typography.css';
+
+@layer base {
+  html {
+    background: var(--ink-0);
+    color-scheme: dark;
+    scroll-behavior: auto; /* Lenis or native; never CSS smooth (conflicts with ScrollTrigger) */
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  body {
+    background: var(--ink-1);
+    color: var(--text-hi);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--electric);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--radius);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    background: var(--ink-1);
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* holds the space below the hero while the rest of the page loads */
+  .below-fold-pending {
+    min-height: 100svh;
+  }
+  .container {
+    width: 100%;
+    max-width: calc(var(--max) + var(--margin) * 2);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  /* SplitText line masks: lines clip their own overflow */
+  .split-mask {
+    overflow: clip;
+    padding-bottom: 0.06em; /* keep descenders inside the mask */
+    margin-bottom: -0.06em;
+  }
+  /* Used while JS is booting so masked text doesn't flash unstyled */
+  .js-motion [data-reveal] {
+    visibility: hidden;
+  }
+}
+
+/* Users who ask for reduced motion: never hide content waiting on JS */
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-reveal] {
+    visibility: visible;
+  }
+}

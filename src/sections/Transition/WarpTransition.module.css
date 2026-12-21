@@ -1,0 +1,79 @@
+@layer components {
+  .warp {
+    position: relative;
+    height: 100svh;
+    overflow: clip;
+    background: var(--ink-0);
+  }
+  .canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .frames {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    perspective: 800px;
+    pointer-events: none;
+  }
+  /* a workflow node outline rushing toward the camera */
+  .frame {
+    grid-area: 1 / 1;
+    width: min(46vw, 520px);
+    aspect-ratio: 16 / 10;
+    border: 1px solid rgb(91 140 255 / 0.7);
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgb(47 107 255 / 0.25), inset 0 0 30px rgb(47 107 255 / 0.12);
+    opacity: 0;
+    position: relative;
+  }
+  .frame[data-kind='1'] {
+    aspect-ratio: 1;
+    width: min(30vw, 340px);
+    border-color: rgb(127 227 240 / 0.6);
+    border-radius: 50%;
+  }
+  .frame[data-kind='2'] {
+    width: min(40vw, 440px);
+    aspect-ratio: 1;
+    border-radius: 4px;
+    transform: rotate(45deg);
+  }
+  /* port dots on each side, like a node in a workflow canvas */
+  .frame i {
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+  .frame i:first-child { left: -4px; }
+  .frame i:last-child { right: -4px; }
+  .label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 1.4vw, 1rem);
+    letter-spacing: 0.32em;
+    color: var(--text-hi);
+    text-shadow: 0 0 18px rgb(91 140 255 / 0.9);
+    white-space: nowrap;
+  }
+  .warp:not([data-pin]) .label {
+    opacity: 1;
+  }
+  .edges {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--ink-1) 0%, transparent 18%, transparent 82%, var(--ink-0) 100%);
+    pointer-events: none;
+  }
+}

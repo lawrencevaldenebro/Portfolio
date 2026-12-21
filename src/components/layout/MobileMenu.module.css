@@ -1,0 +1,92 @@
+@layer components {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-menu);
+    display: flex;
+    flex-direction: column;
+    padding: var(--s-4) var(--margin) calc(var(--s-6) + env(safe-area-inset-bottom));
+    background: var(--ink-0);
+    visibility: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* faint blueprint grid: a quiet echo of the system motif */
+  .menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 70%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: calc(var(--nav-h) - var(--s-4));
+  }
+  .close {
+    min-height: 44px;
+    min-width: 44px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-hi);
+  }
+
+  .list {
+    position: relative;
+    margin-block: auto;
+    padding-block: var(--s-7);
+  }
+  .item {
+    overflow: clip;
+    border-bottom: 1px solid var(--line);
+  }
+  .link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 12vw, 4.5rem);
+    line-height: 1.05;
+    color: var(--text-hi);
+  }
+  .link[aria-current='true'] {
+    font-style: normal; /* Inter: no italic loaded */
+  }
+  .index {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    color: var(--electric-hi);
+    transform: translateY(-1.4em);
+  }
+
+  .bottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-4);
+  }
+  .email {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--fs-small);
+    color: var(--text-mid);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+  }
+}

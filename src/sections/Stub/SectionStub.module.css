@@ -1,0 +1,34 @@
+@layer components {
+  .stub {
+    min-height: 90svh;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  .inner {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-10);
+  }
+  .index {
+    color: var(--electric-hi);
+  }
+  .note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: var(--fs-small);
+    color: var(--text-lo);
+    max-width: 62ch;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    padding: 2px var(--s-2);
+    border: 1px dashed var(--line-strong);
+    color: var(--text-mid);
+  }
+}

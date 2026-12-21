@@ -1,38 +1,36 @@
-# Lawrence — Portfolio
+# Lawrence Valdenebro: Cinematic Portfolio
 
-Personal portfolio for Lawrence, Marketing Automation & Funnel Specialist.
+React 19 · Vite 8 · TypeScript · GSAP 3.15 (ScrollTrigger, SplitText) · Lenis
 
-Static HTML/CSS/JS with no build step. Pushing to `main` deploys to Vercel automatically.
+## Requirements
+- Node ≥ 20.19 (built with 24.20)
+- FFmpeg on PATH (only for the asset scripts; not needed to build)
+
+## Commands
+| Command | What it does |
+|---|---|
+| `npm install` | install dependencies |
+| `npm run dev` | dev server at http://localhost:5173 |
+| `npm run build` | typecheck + production build to `dist/` |
+| `npm run preview` | serve the production build |
+| `npm run assets:placeholders` | create labelled FFmpeg placeholder videos/posters for anything missing |
+| `npm run assets:check` | validate `public/` against `src/content/assets.json` |
+| `npm run assets:manifest` | same, and regenerate `docs/ASSET_MANIFEST.md` |
+| `npm run video:encode -- <preset> <in> <out>` | encode a master clip (`scrub-1080`, `scrub-720`, `loop-mobile`, `poster`) |
+
+## Replacing a placeholder
+1. Encode the master: `npm run video:encode -- scrub-1080 masters/hero.mov public/videos/hero.mp4`
+2. Poster: `npm run video:encode -- poster public/videos/hero.mp4 public/posters/hero.webp`
+3. Set that entry's `status` to `"final"` in `src/content/assets.json`, then run `npm run assets:manifest`.
 
 ## Structure
+See `docs/PLAN.md` §4. Content and facts live in `src/content/`; motion setup in `src/lib/gsap.ts`
+and `src/providers/MotionProvider.tsx`; every section uses `gsap.matchMedia()` with the
+`MQ` queries (desktop / tablet / mobile / reduced motion).
 
-| File | Purpose |
-|---|---|
-| `index.html` | All page sections |
-| `style.css` | Styles (numbered sections) |
-| `script.js` | Navigation, contact form, Lead Rush game |
-| `scroll-fx.js` | GSAP/ScrollTrigger scenes, kinetic headings |
-| `work.js` | Work data, 3D carousel, gallery filters, lightbox |
-| `images/work/` | Portfolio pieces as WebP (full size) + `thumb/` (640px WebP for gallery tiles) |
-| `videos/` | Showreel, plus `anim/` for animated explainers and video ads (720p web encodes + posters) |
+## Deploy
+Vercel picks up `vercel.json` (framework `vite`, output `dist`). Deployment happens in Stage 7.
 
-## Libraries (CDN)
-
-GSAP + ScrollTrigger, Font Awesome. Everything respects `prefers-reduced-motion`.
-
-## Local preview
-
-Open `index.html` in a browser, or serve the folder (e.g. `npx serve .`).
-
-## Performance
-
-- Images are WebP; gallery tiles load small thumbnails, the viewer loads the full image.
-- `vercel.json` lets browsers cache `images/` and `videos/` for 30 days. When you replace one of
-  those files, give it a **new file name** (e.g. `showreel-2027.mp4`) so visitors get the new one.
-- The carousel showreel only downloads when it is about to play.
-
-### Adding a new gallery image
-
-1. Full size: `ffmpeg -i in.jpg -c:v libwebp -quality 80 images/work/NAME.webp`
-2. Thumbnail: `ffmpeg -i in.jpg -vf "scale='min(640,iw)':-2" -c:v libwebp -quality 74 images/work/thumb/NAME.webp`
-3. Add `{ src: "NAME", ... }` to `WORK` in `work.js`.
+## Deploy
+Pushing to `main` deploys to Vercel (Vite preset, `npm run build` → `dist/`, set in `vercel.json`).
+The old `/Lawrence-Valdenebro-Resume.pdf` link redirects to `/resume/Lawrence-Valdenebro-Resume.pdf`.

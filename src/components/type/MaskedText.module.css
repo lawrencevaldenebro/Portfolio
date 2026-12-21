@@ -1,0 +1,12 @@
+@layer components {
+  .masked :global(.split-line) {
+    /* descenders stay inside the line mask */
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .masked :global(.split-word),
+  .masked :global(.split-char) {
+    display: inline-block;
+    will-change: transform;
+  }
+}

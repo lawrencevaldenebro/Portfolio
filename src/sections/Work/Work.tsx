@@ -1,97 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Section } from '../../components/Section';
-import { FEATURED, ARCHIVE, JOB_BOT, type Project } from '../../content/work';
-import { gsap, EASE } from '../../lib/gsap';
-import { useScene, useSceneEnv, PRIORITY } from '../../lib/scene';
+import { JOB_BOT, SHOWCASE, type Project } from '../../content/work';
+import { useScene, useSceneEnv } from '../../lib/scene';
 import { splitLines, revealOnEnter } from '../../lib/motionKit';
+import { Gallery } from './Gallery';
+import { Showcase } from './Showcase';
+import { Viewer } from './Viewer';
 import styles from './Work.module.css';
-
-function FeaturedMedia({ p, still }: { p: Project; still: boolean }) {
-  if (p.video) {
-    return (
-      <video
-        data-autoplay={still ? undefined : ''}
-        poster={p.image}
-        muted
-        loop
-        playsInline
-        preload="none"
-        controls={still}
-        aria-label={`${p.title} (video)`}
-      >
-        {p.av1 && <source src={p.av1} type='video/mp4; codecs="av01.0.05M.08"' />}
-        <source src={p.video} type="video/mp4" />
-      </video>
-    );
-  }
-  return <img src={p.image} alt={p.title} width={p.w} height={p.h} loading="lazy" decoding="async" />;
-}
-
-function Featured({ p, i, still }: { p: Project; i: number; still: boolean }) {
-  return (
-    <article className={styles.card} data-card aria-labelledby={`work-${p.id}`}>
-      <div className={styles.cardMedia} data-card-media data-tall={p.h > p.w * 0.8 ? '' : undefined}>
-        <FeaturedMedia p={p} still={still} />
-        <span className={styles.scanlines} aria-hidden="true" />
-      </div>
-      <div className={styles.cardInfo} data-card-info>
-        <p className="t-label">
-          <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span> {p.category}
-        </p>
-        <h3 id={`work-${p.id}`} className={`t-display-l ${styles.cardTitle}`}>
-          {p.title}
-        </h3>
-        {p.summary && <p className={styles.cardText}>{p.summary}</p>}
-        {p.tools && (
-          <ul className={styles.tools}>
-            {p.tools.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </article>
-  );
-}
-
-function Tile({ p }: { p: Project }) {
-  const style = { aspectRatio: `${p.w} / ${p.h}` };
-  const inner = (
-    <>
-      <img src={p.thumb ?? p.image} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" />
-      <span className={styles.tileCap}>
-        <span className={styles.tileCat}>{p.category}</span>
-        <span className={styles.tileTitle}>{p.title}</span>
-      </span>
-      {p.video && (
-        <span className={styles.play} aria-hidden="true">
-          ▶
-        </span>
-      )}
-    </>
-  );
-  return (
-    <li className={styles.tile} data-tile data-wide={p.w > p.h ? '' : undefined} style={style}>
-      {p.video ? (
-        <a className={styles.tileLink} href={p.video} target="_blank" rel="noreferrer" aria-label={`Play video: ${p.title} (opens in a new tab)`}>
-          {inner}
-        </a>
-      ) : (
-        <a className={styles.tileLink} href={p.image} target="_blank" rel="noreferrer" aria-label={`View full size: ${p.title} (opens in a new tab)`}>
-          {inner}
-        </a>
-      )}
-    </li>
-  );
-}
 
 function JobBot() {
   return (
     <div className={`container ${styles.bot}`} data-bot>
       <div className={styles.botHead}>
         <p className="t-label">{JOB_BOT.tag}</p>
-        <h3 className={`t-display-l ${styles.cardTitle}`}>{JOB_BOT.title}</h3>
-        <p className={styles.cardText}>{JOB_BOT.summary}</p>
+        <h3 className={`t-display-l ${styles.botTitle}`}>{JOB_BOT.title}</h3>
+        <p className={styles.botText}>{JOB_BOT.summary}</p>
       </div>
       <ol className={styles.botSteps}>
         {JOB_BOT.steps.map(([k, v], i) => (
@@ -107,121 +30,28 @@ function JobBot() {
 }
 
 /**
- * §04 The Proof. Desktop: featured cards stack like a deck (each new one rises over the last,
- * which scales back and darkens), then the archive scrolls sideways. Mobile: cards in flow,
- * archive as a swipeable strip. Contents are placeholders until real work is supplied.
+ * §04 The Proof, in the old site's format: a 3D carousel of highlights, then a filterable
+ * gallery. Both open the same full-size viewer. Nothing here is pinned.
  */
 export function Work() {
   const ref = useRef<HTMLElement>(null);
   const env = useSceneEnv();
-  const pinned = env.pin && env.band === 'desktop';
-
-  // featured videos play only while on screen (never under reduced / paused motion)
-  useEffect(() => {
-    const root = ref.current;
-    if (!root || env.still) return;
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting) v.play().catch(() => {});
-          else v.pause();
-        }),
-      { threshold: 0.35 },
-    );
-    root.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
-    return () => io.disconnect();
-  }, [env.still]);
+  const [viewer, setViewer] = useState<{ list: Project[]; index: number } | null>(null);
 
   useScene(
     ref,
     (root, { still }) => {
-      const q = gsap.utils.selector(root);
       if (still) return;
-
-      revealOnEnter(q('[data-bot-step]'), q('[data-bot]')[0], { opacity: 0, x: -24 }, { stagger: 0.08 });
-      const title = splitLines(q('[data-work-title]')[0], 'lines,words');
-
-      if (!pinned) {
-        if (title) revealOnEnter(title.words, q('[data-work-title]')[0], { yPercent: 110 }, { stagger: 0.05 });
-        q('[data-card]').forEach((card) => {
-          revealOnEnter(card.querySelector('[data-card-media]'), card, { clipPath: 'inset(100% 0% 0% 0%)' }, { duration: 1.1 });
-          revealOnEnter(card.querySelector('[data-card-info]')!.children, card, { opacity: 0, y: 20 }, { delay: 0.2 });
-        });
-        return;
-      }
-
-      if (title) revealOnEnter(title.words, q('[data-work-title]')[0], { yPercent: 110 }, { stagger: 0.05, start: 'top 75%' });
-
-      // ---- the deck ----
-      const deck = q('[data-deck]')[0];
-      const cards = q('[data-card]');
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: deck,
-          start: 'top top',
-          end: () => `+=${Math.round(window.innerHeight * (cards.length - 0.4))}`,
-          pin: true,
-          scrub: 0.6,
-          refreshPriority: PRIORITY.work,
-          invalidateOnRefresh: true,
-        },
-      });
-      cards.forEach((card, i) => {
-        const media = card.querySelector('[data-card-media]');
-        const info = card.querySelector('[data-card-info]')!.children;
-        if (i > 0) {
-          tl.fromTo(card, { yPercent: 105 }, { yPercent: 0, duration: 1, ease: EASE.cine }, i - 1);
-          tl.to(cards[i - 1], { scale: 0.9, filter: 'brightness(0.35)', duration: 1, ease: EASE.cine }, i - 1);
-        }
-        // zoom the picture inside its frame, not the frame itself
-        tl.fromTo(media!.firstElementChild, { scale: 1.25 }, { scale: 1, duration: 1.2 }, Math.max(0, i - 1));
-        tl.fromTo(info, { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.3, ease: EASE.settle }, i === 0 ? 0 : i - 0.4);
-      });
-      tl.to({}, { duration: 0.4 });
-
-      // ---- the archive: horizontal ----
-      const track = q('[data-track]')[0];
-      const wrap = q('[data-archive]')[0];
-      const dist = () => track.scrollWidth - wrap.clientWidth;
-      gsap.to(track, {
-        x: () => -dist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: wrap,
-          start: 'top top',
-          end: () => `+=${dist()}`,
-          pin: true,
-          scrub: 0.6,
-          refreshPriority: PRIORITY.work - 0.5,
-          invalidateOnRefresh: true,
-        },
-      });
-      // each tile leans with its speed, then settles
-      const tiles = q('[data-tile]');
-      gsap.fromTo(
-        tiles,
-        { yPercent: (i) => (i % 2 ? 8 : -8) },
-        {
-          yPercent: (i) => (i % 2 ? -8 : 8),
-          ease: 'none',
-          scrollTrigger: { trigger: wrap, start: 'top top', end: () => `+=${dist()}`, scrub: true },
-        },
-      );
+      const heading = root.querySelector('[data-work-title]')!;
+      const title = splitLines(heading, 'lines,words');
+      if (title) revealOnEnter(title.words, heading, { yPercent: 110 }, { stagger: 0.05 });
+      revealOnEnter(root.querySelectorAll('[data-bot-step]'), root.querySelector('[data-bot]')!, { opacity: 0, x: -24 }, { stagger: 0.08 });
     },
     env,
   );
 
   return (
-    <Section
-      ref={ref}
-      id="work"
-      labelledBy="work-title"
-      surface="ink-1"
-      className={styles.work}
-      data-pinned={pinned ? '' : undefined}
-    >
+    <Section ref={ref} id="work" labelledBy="work-title" surface="ink-1" className={styles.work} data-still={env.still ? '' : undefined}>
       <div className={`container ${styles.head}`}>
         <p className="t-label">
           <span className={styles.index}>04</span> / Selected Work
@@ -231,26 +61,27 @@ export function Work() {
         </h2>
       </div>
 
-      <div className={styles.deck} data-deck>
-        <div className={`container ${styles.deckInner}`}>
-          {FEATURED.map((p, i) => (
-            <Featured key={p.id} p={p} i={i} still={env.still} />
-          ))}
-        </div>
-      </div>
-
+      <Showcase
+        still={env.still}
+        sideCards={env.band === 'mobile' ? 1 : 2}
+        viewerOpen={viewer !== null}
+        onOpen={(index) => setViewer({ list: SHOWCASE, index })}
+      />
+      <Gallery
+        still={env.still}
+        cols={env.band === 'desktop' ? 3 : 2}
+        onOpen={(list, index) => setViewer({ list, index })}
+      />
       <JobBot />
 
-      <div className={styles.archive} data-archive>
-        <div className={`container ${styles.archiveHead}`}>
-          <h3 className="t-label">More work · Ads, social, web &amp; video</h3>
-        </div>
-        <ul className={styles.track} data-track>
-          {ARCHIVE.map((p) => (
-            <Tile key={p.id} p={p} />
-          ))}
-        </ul>
-      </div>
+      {viewer && (
+        <Viewer
+          list={viewer.list}
+          index={viewer.index}
+          onStep={(index) => setViewer({ list: viewer.list, index })}
+          onClose={() => setViewer(null)}
+        />
+      )}
     </Section>
   );
 }

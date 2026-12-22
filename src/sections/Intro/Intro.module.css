@@ -7,114 +7,79 @@
     overflow: clip;
   }
   .inner {
-    position: relative;
     display: grid;
     gap: var(--s-7);
-    padding-block: var(--s-10);
+    padding-block: var(--s-9);
   }
-  .intro[data-pinned] .inner {
-    height: 100%;
-    grid-template-rows: auto 1fr auto;
+  .head {
+    display: grid;
     gap: var(--s-5);
-    padding-top: calc(var(--nav-h) + var(--s-5));
-    padding-bottom: var(--s-7);
   }
   .index {
     color: var(--electric-hi);
   }
-  /* the signal line continues down the left margin */
-  .rail {
-    position: absolute;
-    left: calc(var(--margin) / 2);
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--electric-hi), var(--electric) 70%, transparent);
-    transform-origin: top;
-    transform: scaleY(0);
-  }
-
-  .stagebox {
-    position: relative;
-    display: grid;
-    gap: var(--s-6);
-  }
-  .line1 {
-    white-space: nowrap;
-    font-size: clamp(2.6rem, 8vw, 8.5rem);
-  }
-  .group {
-    display: inline-block;
-  }
   .mask {
-    display: inline-block;
+    display: block;
+    width: fit-content;
     overflow: clip;
-    vertical-align: bottom;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.08em;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
   }
   .mask > span {
-    display: inline-block;
+    display: block;
   }
 
-  .aperture {
+  /* the assembled picture: every image keeps its own proportions */
+  .stage {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--s-3);
-    height: 42svh;
-  }
-  .slot {
-    height: 100%;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1 / 1.14;
   }
   .shot {
-    position: relative;
+    position: absolute;
     margin: 0;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
     background: var(--navy-2);
   }
-  .shot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
+  .frame img {
     display: block;
+    width: 100%;
+    height: auto;
   }
-  .shot[data-slot='0'] img {
-    object-position: center 20%;
+  .shot[data-slot='0'] {
+    top: 0;
+    right: 0;
+    width: 80%;
+  }
+  .shot[data-slot='1'] {
+    left: 0;
+    top: 52%;
+    width: 50%;
+    box-shadow: 0 18px 40px rgb(3 5 9 / 0.55);
+  }
+  .shot[data-slot='2'] {
+    right: 0;
+    bottom: 0;
+    width: 64%;
+    box-shadow: 0 18px 40px rgb(3 5 9 / 0.55);
   }
   .shotCap {
-    position: absolute;
-    left: var(--s-3);
-    bottom: var(--s-3);
-    padding: 4px 8px;
-    font-family: var(--font-mono);
+    padding: 7px 12px;
     font-size: var(--fs-label);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--text-hi);
-    background: rgb(6 11 22 / 0.72);
-    border: 1px solid var(--line);
-  }
-  .intro[data-pinned] .aperture {
-    position: absolute;
-    top: 0;
-    width: clamp(260px, 24vw, 400px);
-    height: 100%;
-    display: block;
-  }
-  .intro[data-pinned] .slot {
-    position: absolute;
-    inset: 0;
+    line-height: 1.4;
+    color: var(--text-mid);
+    border-bottom: 1px solid var(--line);
   }
 
   .bottom {
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-5);
   }
   .line2 {
-    max-width: 18ch;
+    font-weight: 600;
   }
   .copy {
     display: grid;
@@ -124,42 +89,46 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2) var(--s-5);
-    font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
     color: var(--text-lo);
   }
-  .facts li:first-child {
-    color: var(--electric-hi);
-  }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: 'head stage' 'bottom stage';
+      grid-template-rows: auto auto;
+      align-content: center;
+      column-gap: clamp(2rem, 6vw, 7rem);
+      row-gap: var(--s-6);
+    }
+    .head {
+      grid-area: head;
+      align-self: end;
+    }
     .bottom {
-      grid-template-columns: 7fr 5fr;
-      align-items: end;
+      grid-area: bottom;
+      align-self: start;
     }
-    .intro[data-pinned] .line2 {
-      font-size: min(var(--fs-display-l), 7vh);
-    }
-    .intro[data-pinned] .line1 {
-      font-size: min(8vw, 15vh);
-    }
-    .intro[data-pinned] .copy :global(.t-body-l) {
-      font-size: min(var(--fs-body-l), 2.3vh);
+    .stage {
+      grid-area: stage;
+      align-self: center;
+      justify-self: end;
     }
   }
-  @media (max-width: 767px) {
-    .aperture {
-      grid-template-columns: 1fr;
-      height: auto;
+  @media (min-width: 1024px) {
+    .intro[data-pinned] .inner {
+      height: 100%;
+      padding-block: calc(var(--nav-h) + var(--s-4)) var(--s-6);
     }
-    .slot {
-      aspect-ratio: 4 / 3;
-      height: auto;
+    .stage {
+      width: min(100%, calc((100svh - var(--nav-h) - 5rem) / 1.14));
     }
     .line1 {
-      white-space: normal;
+      font-size: min(var(--fs-display-xl), 12vh);
     }
   }
 }
